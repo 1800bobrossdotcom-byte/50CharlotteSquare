@@ -507,6 +507,43 @@ const specialsOn = () => rochesterToday() <= SPECIALS_UNTIL;
 const priceUpdates = () => (specialsOn() ? { ...PRICE_UPDATES, ...SPECIAL_PRICES } : PRICE_UPDATES);
 // Furnished homes whose Rent Manager name does not end in "-F" yet.
 const FURNISHED_UNITS = new Set(['307']);
+
+// Holiday pricing, through HOLIDAY_UNTIL (Rochester's date). While it runs the
+// site lists ONLY these homes, at these rents, each tagged "Holiday pricing",
+// with the note "good through December 31 while available"; the day after,
+// Rent Manager's own list and prices come back with nothing to remove. A home
+// drops off as soon as Rent Manager has it spoken for (a lease or move-in
+// entered, Vacant-Rented, pre-leased, model or down). The layouts, sizes and
+// rents are the leasing team's own list, November 2026. 308 is an AMI home:
+// income-restricted, and the site says so.
+const HOLIDAY_UNTIL = '2026-12-31';
+const HOLIDAY = {
+  218: { beds: 3, baths: 2, sqft: 1555, rent: 3395 },
+  224: { beds: 1, baths: 1, den: true, sqft: 1045, rent: 2195 },
+  301: { beds: 1, baths: 1, sqft: 900, rent: 1895 },
+  308: { beds: 1, baths: 1, sqft: 856, rent: 1700, ami: true },
+  314: { beds: 2, baths: 2, sqft: 1450, rent: 2895 },
+  320: { beds: 1, baths: 1, sqft: 765, rent: 1895 },
+  402: { beds: 2, baths: 2, den: true, sqft: 1640, rent: 3295 },
+};
+const holidayOn = () => rochesterToday() <= HOLIDAY_UNTIL;
+const baseNumber = (unit) => String(unit).replace(/\s*-\s*F$/i, '').trim();
+
+/** The holiday homes as the site lists them: the leasing team's layout and
+ *  rent, Rent Manager's ID (for Apply) and date. Spoken-for homes drop off. */
+function holidayUnits(rm) {
+  return Object.entries(HOLIDAY).map(([num, h]) => {
+    const n = rm.find((u) => baseNumber(u.unit) === num);
+    if (n && n.status === 'taken') return null;
+    return {
+      id: n ? n.id : null, unit: num, beds: h.beds, baths: h.baths, den: Boolean(h.den), sqft: h.sqft, rent: h.rent,
+      // Rent Manager's date when it has one still ahead; otherwise available now.
+      available: n && n.available && n.available !== 'now' ? n.available : 'now',
+      apply: n && n.apply ? n.apply : null,
+      holiday: HOLIDAY_UNTIL, ami: Boolean(h.ami),
+    };
+  }).filter(Boolean);
+}
 // "Show On Web": a user-defined field on each unit, which the leasing team turns to No when a
 // home is rented, often before the lease or move-in is entered. A No keeps the home off the
 // site whatever its status says, once the field is in use (some unit says Yes): one left at
@@ -562,6 +599,11 @@ function overrideCheck(all, today) {
       const n = byNumber(num);
       return { unit: num, rmName: n ? String(n.unit) : null, needed: Boolean(n && !FURNISHED.test(String(n.unit))) };
     }),
+    // The holiday homes: what Rent Manager says of each, and whether it is listed.
+    holiday: holidayOn() ? Object.entries(HOLIDAY).map(([num, h]) => {
+      const n = byNumber(num);
+      return { unit: num, rmStatus: n ? n.status : null, rmRent: n ? n.rent : null, site: h.rent, listed: !(n && n.status === 'taken') };
+    }) : [],
   };
 }
 
@@ -599,7 +641,11 @@ export async function refresh(env) {
     || (n.status === 'notice' && n.available && n.available > today))
     .map((n) => publicUnit(env, n))
     .sort((a, b) => (a.beds ?? 9) - (b.beds ?? 9) || (a.rent ?? 1e9) - (b.rent ?? 1e9));
-  const listing = await putKey(env, 'listing', { property: pid, units: open });
+  // The holiday homes, whatever their Show On Web says: the leasing team named
+  // them. With status, so one spoken for in Rent Manager drops off the site.
+  const holiday = all.filter((n) => HOLIDAY[baseNumber(n.unit)])
+    .map((n) => ({ ...publicUnit(env, n), status: n.status }));
+  const listing = await putKey(env, 'listing', { property: pid, units: open, holiday });
   // The first time Rent Manager returns open units, the list goes on the site
   // by itself, as Evolution24 asked. Once the switch has been set either way
   // on the dashboard, that choice stands.
@@ -660,6 +706,12 @@ export async function publicListing(env) {
   if (!(await isPublished(env))) return { units: [] };
   const l = await getListing(env);
   if (!l || !l.ts || Date.now() / 1000 - l.ts > STALE_AFTER) return { units: [] };
+  // Holiday pricing: only the holiday homes. Until the first refresh after
+  // this change stores them with their status, the open list stands in.
+  if (holidayOn()) {
+    const rm = Array.isArray(l.holiday) ? l.holiday : (l.units || []).map((u) => ({ ...u, status: 'vacant' }));
+    return { updated: l.ts, units: holidayUnits(rm), holiday: { until: HOLIDAY_UNTIL } };
+  }
   const units = (l.units || []).map((u) => (FURNISHED.test(String(u.unit)) || FURNISHED_UNITS.has(String(u.unit))
     ? { ...u, unit: String(u.unit).replace(FURNISHED, ''), furnished: true } : u));
   const prices = priceUpdates();

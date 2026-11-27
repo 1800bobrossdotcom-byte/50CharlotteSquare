@@ -25,7 +25,7 @@ const when = (a) => {
 };
 const label = (u) => (/^\d/.test(u.unit) ? `Unit ${u.unit}` : String(u.unit));
 const facts = (u) => [
-  u.beds != null ? `${u.beds} bed` : null,
+  u.beds != null ? `${u.beds} bed${u.den ? ' + den' : ''}` : null,
   u.baths != null ? `${u.baths} bath` : null,
   u.sqft ? `${Math.round(u.sqft).toLocaleString('en-US')} sq ft` : null,
 ].filter(Boolean).join(' · ');
@@ -44,7 +44,9 @@ function row(u, i) {
     u.sqft > 0 ? ` data-sqft="${esc(Math.round(u.sqft))}"` : '',
     ` data-order="${i}"`,
   ].join('');
-  const tag = (u.special ? ' <span class="unit__tag unit__tag--special">Special</span>' : '')
+  const tag = (u.holiday ? ' <span class="unit__tag unit__tag--special">Holiday pricing</span>' : '')
+    + (u.special ? ' <span class="unit__tag unit__tag--special">Special</span>' : '')
+    + (u.ami ? ' <span class="unit__tag">Income-restricted</span>' : '')
     + (u.furnished ? ' <span class="unit__tag">Furnished</span>' : '');
   const rent = u.rent ? `${money(u.rent)}<span> a month</span>` : 'Rent on request';
   const apply = /^https:\/\//.test(u.apply || '')
@@ -53,6 +55,18 @@ function row(u, i) {
   return `<article class="unit"${data}><div class="unit__head"><h3 class="unit__name">${esc(label(u))}${tag}</h3>`
     + `<p class="unit__meta">${esc(facts(u))}</p></div><p class="unit__rent">${rent}</p>`
     + `<p class="unit__when${u.available === 'now' ? ' is-now' : ''}">${esc(when(u.available))}</p>${apply}</article>`;
+}
+
+/** The holiday-pricing note above a list: the end date, and the AMI homes'
+ *  income limits. The same words main.js writes. */
+export function holidayNote(units) {
+  const h = units.find((u) => u.holiday);
+  if (!h) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(h.holiday);
+  const end = m ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(m[2]) - 1]} ${Number(m[3])}` : 'December 31';
+  const ami = units.filter((u) => u.ami).map((u) => `Unit ${u.unit}`);
+  return `<strong>Holiday pricing</strong>, good through ${end} while available.`
+    + (ami.length ? ` ${ami.join(' and ')} ${ami.length > 1 ? 'are' : 'is an'} income-restricted (AMI) home${ami.length > 1 ? 's' : ''}: household income limits apply.` : '');
 }
 
 /** The page response with the units in it. With no units it is the page as built. */
@@ -72,7 +86,12 @@ export function withUnits(res, units) {
       },
     })
     .on('[data-units-list]', {
-      element(el) { if (list.length) el.setInnerContent(list.map(row).join(''), { html: true }); },
+      element(el) {
+        if (!list.length) return;
+        el.setInnerContent(list.map(row).join(''), { html: true });
+        const note = holidayNote(list);
+        if (note) el.before(`<p class="units__holiday">${note}</p>`, { html: true });
+      },
     })
     .on('[data-units-empty]', { element(el) { el.setAttribute('hidden', ''); } })
     .on('.plan[data-beds]', { element(el) { beds = el.getAttribute('data-beds'); } })

@@ -594,6 +594,12 @@ body.menu-open { overflow: hidden; }
 .unit__when { margin: 0; font-size: .92rem; color: var(--fg-muted); white-space: nowrap; }
 .unit__when.is-now { color: var(--accent); font-weight: 700; }
 .units__none { color: var(--fg-muted); margin: 1rem 0 0; }
+/* Holiday pricing: the end date above the list, in the accent's frame. */
+.units__holiday {
+  margin: 0 0 1rem; padding: .85rem 1rem; border: 1px solid var(--accent); border-radius: var(--radius-sm);
+  font-size: .95rem; line-height: 1.45; text-wrap: pretty;
+}
+.units__holiday strong { color: var(--accent); }
 /* The availability page: the list straight under its heading, or a note when none is listed */
 .units--page { margin-top: 0; }
 /* Its filters (bedrooms, furnished or not) and price sort, above the list */

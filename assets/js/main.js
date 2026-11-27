@@ -499,7 +499,7 @@
   };
   const label = (u) => (/^\d/.test(u.unit) ? `Unit ${u.unit}` : String(u.unit));
   const facts = (u) => [
-    u.beds != null ? `${u.beds} bed` : null,
+    u.beds != null ? `${u.beds} bed${u.den ? ' + den' : ''}` : null,
     u.baths != null ? `${u.baths} bath` : null,
     u.sqft ? `${Math.round(u.sqft).toLocaleString('en-US')} sq ft` : null,
   ].filter(Boolean).join(' · ');
@@ -552,7 +552,9 @@
         row.dataset.order = String(i);
         const head = node('div', 'unit__head');
         const name = node('h3', 'unit__name', label(u));
+        if (u.holiday) name.append(' ', node('span', 'unit__tag unit__tag--special', 'Holiday pricing'));
         if (u.special) name.append(' ', node('span', 'unit__tag unit__tag--special', 'Special'));
+        if (u.ami) name.append(' ', node('span', 'unit__tag', 'Income-restricted'));
         if (u.furnished) name.append(' ', node('span', 'unit__tag', 'Furnished'));
         head.append(name, node('p', 'unit__meta', facts(u)));
         const rent = node('p', 'unit__rent', u.rent ? money(u.rent) : 'Rent on request');
@@ -568,6 +570,18 @@
         }
         box.append(row);
       });
+      // Holiday pricing: the end date, and the AMI homes' income limits, above the list
+      // (the same words as functions/_lib/units-html.js).
+      const hol = list.find((u) => u.holiday);
+      if (hol) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(hol.holiday);
+        const end = m ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(m[2]) - 1]} ${Number(m[3])}` : 'December 31';
+        const ami = list.filter((u) => u.ami).map((u) => `Unit ${u.unit}`);
+        const note = node('p', 'units__holiday');
+        note.append(node('strong', null, 'Holiday pricing'), `, good through ${end} while available.`
+          + (ami.length ? ` ${ami.join(' and ')} ${ami.length > 1 ? 'are' : 'is an'} income-restricted (AMI) home${ami.length > 1 ? 's' : ''}: household income limits apply.` : ''));
+        box.before(note);
+      }
       host.hidden = false;
       // The availability page: swap its "nothing listed" note for the list.
       document.querySelectorAll('[data-units-empty]').forEach((n) => { n.hidden = true; });

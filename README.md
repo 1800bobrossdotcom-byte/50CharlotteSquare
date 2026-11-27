@@ -685,6 +685,19 @@ on the site; it all follows Rent Manager within half an hour, or at once with
   Once Rent Manager has the new price, take the entry out.
 - *A special:* `SPECIAL_UNITS` puts a filled **Special** tag beside the unit
   number (212, at $2,295, from October 2026). Take it out when the deal ends.
+- *Holiday pricing (through December 31, 2026):* while `HOLIDAY_UNTIL` has not
+  passed (Rochester's date), every list on the site shows **only** the homes in
+  `HOLIDAY` in `functions/_lib/rentmanager.js`, at the leasing team's rents,
+  layouts and sizes (218, 224 + den, 301, 308, 314, 320, 402 + den), each with a
+  filled **Holiday pricing** tag and the note "Holiday pricing, good through
+  December 31 while available" above the list. 308 is an AMI home: it carries
+  an **Income-restricted** tag and the note says household income limits apply.
+  "While available" is Rent Manager's: a holiday home drops off as soon as it is
+  spoken for there (lease or move-in entered, Vacant-Rented, pre-leased). Show
+  On Web is not applied to these seven, because the leasing team named them.
+  On January 1 the normal list and prices come back with nothing to remove.
+  `/api/units` reports each holiday home's Rent Manager status under
+  `live.overrides.holiday`.
 - `/api/units` reports, under `live.overrides`, what Rent Manager says for each
   of these by hand and whether it still changes anything.
   So does any status that says it is spoken for (Vacant-Rented, Notice-Rented,
