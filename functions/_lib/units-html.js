@@ -66,6 +66,7 @@ export function holidayNote(units) {
   const end = m ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(m[2]) - 1]} ${Number(m[3])}` : 'December 31';
   const ami = units.filter((u) => u.ami).map((u) => `Unit ${u.unit}`);
   return `<strong>Holiday pricing</strong>, good through ${end} while available.`
+    + ` Plus $500 off your first month and a $100 Visa gift card on new leases signed by ${end}.`
     + (ami.length ? ` ${ami.join(' and ')} ${ami.length > 1 ? 'are' : 'is an'} income-restricted (AMI) home${ami.length > 1 ? 's' : ''}: household income limits apply.` : '');
 }
 

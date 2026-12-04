@@ -579,6 +579,7 @@
         const ami = list.filter((u) => u.ami).map((u) => `Unit ${u.unit}`);
         const note = node('p', 'units__holiday');
         note.append(node('strong', null, 'Holiday pricing'), `, good through ${end} while available.`
+          + ` Plus $500 off your first month and a $100 Visa gift card on new leases signed by ${end}.`
           + (ami.length ? ` ${ami.join(' and ')} ${ami.length > 1 ? 'are' : 'is an'} income-restricted (AMI) home${ami.length > 1 ? 's' : ''}: household income limits apply.` : ''));
         box.before(note);
       }
