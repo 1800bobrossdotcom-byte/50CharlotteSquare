@@ -127,11 +127,11 @@ The reply: warm and brief, under 150 words, plain text with no subject line. Gre
 Charlotte Square Leasing
 (585) 748-5588
 
-Mark spam only for something clearly not from a person looking for a home, such as a sales pitch, an SEO offer or gibberish.`;
+Mark spam only for something clearly not from a person looking for a home, such as a sales pitch, an SEO offer or gibberish. An enquiry interested in "Employee housing partnership" comes from the employers page: an employer asking about housing for its staff, which is genuine, not a sales pitch. Its reply thanks them and says Tatum will be in touch to set up a short call.`;
 
 const LABEL = {
   tour: 'Scheduling a tour', availability: 'Current availability',
-  pricing: 'Pricing and lease terms', question: 'A general question',
+  pricing: 'Pricing and lease terms', question: 'A general question', employer: 'Employee housing partnership',
   search: 'Search', listing: 'An apartment listing site', social: 'Social media',
   walkby: 'Walked by', referral: 'A friend or resident',
 };

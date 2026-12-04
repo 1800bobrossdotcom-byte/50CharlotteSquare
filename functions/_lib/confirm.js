@@ -28,6 +28,7 @@ const QUIET = 12 * 3600;   // seconds between two confirmations to one address
 const INTEREST = {
   tour: 'A tour', availability: 'Current availability',
   pricing: 'Pricing and lease terms', question: 'A general question',
+  employer: 'An employee housing partnership',
 };
 const PLAN = { 1: 'One bedroom', 2: 'Two bedroom', 3: 'Three bedroom' };
 

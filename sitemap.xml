@@ -129,4 +129,10 @@
     <priority>0.2</priority>
     <image:image><image:loc>https://www.charlottesquareroc.com/assets/img/hero-aerial.jpg</image:loc><image:title>50 Charlotte Square from above, showing the rooftop solar array</image:title></image:image>
   </url>
+  <url>
+    <loc>https://www.charlottesquareroc.com/employers/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://www.charlottesquareroc.com/assets/img/exterior-plaza.jpg</image:loc><image:title>50 Charlotte Square from the plaza on Charlotte Street</image:title></image:image>
+  </url>
 </urlset>

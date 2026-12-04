@@ -279,7 +279,7 @@ const TOPIC = {
   pets: 'Pets', amenities: 'Amenities', 'lease-terms': 'Lease terms', application: 'Applying',
   accessibility: 'Accessibility', neighborhood: 'Neighborhood', other: 'Other',
 };
-const INTEREST = { tour: 'Tours', availability: 'Availability', pricing: 'Pricing', question: 'General questions' };
+const INTEREST = { tour: 'Tours', availability: 'Availability', pricing: 'Pricing', question: 'General questions', employer: 'Employer partnerships' };
 
 const MARK = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#A93B3F"/><path d="M9 9 H55 V27 H45 V19 H19 V45 H55 V55 H9 Z" fill="#fff"/></svg>`;
 

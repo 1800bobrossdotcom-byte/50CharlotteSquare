@@ -428,7 +428,7 @@
 
   const INTEREST = {
     tour: 'Wants a tour', availability: 'Asking availability',
-    pricing: 'Asking pricing', question: 'General question',
+    pricing: 'Asking pricing', question: 'General question', employer: 'Employer partnership',
   };
   const PLAN = { 1: 'One bedroom', 2: 'Two bedroom', 3: 'Three bedroom' };
   // "2026-10" -> "October 2026"; "asap" and "later" as words.

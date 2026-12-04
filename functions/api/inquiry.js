@@ -38,7 +38,7 @@ const WINDOW_SECONDS = 10 * 60;
 
 /* The selects on the form. Anything not on these lists is dropped rather than
    stored, so the column cannot be used to smuggle text in through a picker. */
-const INTERESTS = new Set(['tour', 'availability', 'pricing', 'question']);
+const INTERESTS = new Set(['tour', 'availability', 'pricing', 'question', 'employer']);   // employer: /employers/
 const PLANS = new Set(['1', '2', '3']);
 const SOURCES = new Set(['search', 'listing', 'social', 'walkby', 'referral']);
 const FORMS = new Set(['contact', 'tour']);

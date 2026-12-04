@@ -124,7 +124,8 @@ function spamCheck(row) {
   const strong = STRONG.filter((re) => re.test(lower)).map((re) => (lower.match(re) || [''])[0]);
   if (strong.length) add(Math.min(6, 3 * strong.length), `sales words: ${strong.slice(0, 3).join(', ')}`);
   const soft = SOFT.filter((re) => re.test(lower)).map((re) => (lower.match(re) || [''])[0]);
-  if (soft.length) add(Math.min(3, soft.length), `pitch words: ${soft.slice(0, 3).join(', ')}`);
+  // An employer on /employers/ writes about "our company" and "our team" in earnest: only the strong words count there.
+  if (soft.length && row.interest !== 'employer') add(Math.min(3, soft.length), `pitch words: ${soft.slice(0, 3).join(', ')}`);
 
   if (msg.length >= 20 && share(msg, OTHER_SCRIPTS) > 0.3) add(3, 'message not in English');
   if (/^\S{10,}$/.test(msg.trim()) && !links.size && gibberish(msg.trim())) add(3, 'message is random letters');
