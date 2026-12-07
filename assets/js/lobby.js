@@ -43,7 +43,7 @@
     ['hero-aerial', 'Charlotte Square and the East End'],
     ['hero-terrace', 'The shared terrace'],
     ['pocket-park-summer', 'The pocket park on Charlotte Street'],
-    ['hero-exterior', '50 Charlotte Square']
+    ['hero-exterior', 'Charlotte Square']
   ];
   var i;
   for (i = 0; i < CITY.length; i++) {
@@ -245,7 +245,7 @@
       s.appendChild(c);
     } else if (item.type === 'welcome') {
       var w = el('div', 'welcome');
-      w.appendChild(el('div', 'welcome__eyebrow', '50 Charlotte Square · Rochester’s East End'));
+      w.appendChild(el('div', 'welcome__eyebrow', 'Charlotte Square · Rochester’s East End'));
       w.appendChild(el('h1', 'welcome__title', 'Welcome home.'));
       s.appendChild(w);
     } else {

@@ -176,19 +176,19 @@ Realistic target: page one for the East End and brand-qualified variants within 
 few months of the cutover, and a map-pack slot once the profile is live. The
 unqualified head term is a longer campaign.
 
-### The name: 50 Charlotte Square
+### The name: Charlotte Square (at the East End)
 
-The building is called "50 Charlotte Square" wherever search engines and readers
-look for a name, the way a building takes its number: every page title (home:
-"Luxury Apartments in Downtown Rochester, NY | 50 Charlotte Square"), every meta
-description, `og:site_name`, the JSON-LD `WebSite` and `ApartmentComplex` names
-(with "Charlotte Square", "Charlotte Square at the East End" and "Charlotte
-Square Apartments" as `alternateName`s), the breadcrumb, the web app manifest,
-`llms.txt`, the photo descriptions and the sitemap's image captions. In the copy
-it opens the key paragraphs (the home hero line, "Welcome to 50 Charlotte
-Square", the leads on each page, the FAQ, the footer), three to six times a
-page: enough to rank on, not so much that it reads as keyword stuffing. A new
-first FAQ, "Where is 50 Charlotte Square?", ties the name to the address.
+The building's name matches its Google Business Profile, "Charlotte Square at the
+East End", and the logo: that is how Google ties the website to the profile, and
+"Charlotte Square" is what people search. (From September to December 2026 the
+site said "50 Charlotte Square" instead; the profile never did, and the mismatch
+weakened both.) So: the JSON-LD `ApartmentComplex` is "Charlotte Square at the East
+End" and the `WebSite` "Charlotte Square", each with the other names, "50 Charlotte
+Square" among them, as `alternateName`s; the home page title leads with "Charlotte
+Square at the East End"; every other title, meta description, `og:site_name`, the
+manifest, `llms.txt`, the photo descriptions, the sitemap's image captions and the
+copy say "Charlotte Square". The street address stays "50 Charlotte Street". If the
+profile's name ever changes, change these with it.
 
 Two things never change: the wordmark stays "Charlotte Square at the East End"
 (so the logo's accessible name matches what it shows), and the postal address

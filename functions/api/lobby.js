@@ -26,7 +26,7 @@ const TTL = 15 * 60;
 
 // Notices from the building, shown first in the ticker. Edit here.
 const NOTICES = [
-  'Welcome to 50 Charlotte Square',
+  'Welcome to Charlotte Square',
   'Leasing office: (585) 748-5588',
 ];
 
