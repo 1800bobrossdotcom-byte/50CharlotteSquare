@@ -688,13 +688,15 @@ on the site; it all follows Rent Manager within half an hour, or at once with
 - *Holiday pricing (through December 31, 2026):* while `HOLIDAY_UNTIL` has not
   passed (Rochester's date), every list on the site shows **only** the homes in
   `HOLIDAY` in `functions/_lib/rentmanager.js`, at the leasing team's rents,
-  layouts and sizes (218, 224 + den, 301, 308, 314, 320, 402 + den), each with a
+  layouts and sizes (218, 301, 314, 320, 402 + den), each with a
   filled **Holiday pricing** tag and the note "Holiday pricing, good through
-  December 31 while available" above the list. 308 is an AMI home: it carries
+  December 31 while available" above the list. A home with `ami: true` carries
   an **Income-restricted** tag and the note says household income limits apply.
+  224 and 308 were leased on December 10 and taken out of `HOLIDAY` by hand,
+  ahead of Rent Manager: take a leased home out the same way.
   "While available" is Rent Manager's: a holiday home drops off as soon as it is
   spoken for there (lease or move-in entered, Vacant-Rented, pre-leased). Show
-  On Web is not applied to these seven, because the leasing team named them.
+  On Web is not applied to these, because the leasing team named them.
   On January 1 the normal list and prices come back with nothing to remove.
   `/api/units` reports each holiday home's Rent Manager status under
   `live.overrides.holiday`.
