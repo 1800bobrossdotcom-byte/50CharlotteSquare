@@ -515,14 +515,12 @@ const FURNISHED_UNITS = new Set(['307']);
 // drops off as soon as Rent Manager has it spoken for (a lease or move-in
 // entered, Vacant-Rented, pre-leased, model or down). The layouts, sizes and
 // rents are the leasing team's own list, November 2026 (224 and 308 leased
-// December 10). A home with `ami: true` is income-restricted, and the site says so.
+// December 10; 301 and 402 by December 14). A home with `ami: true` is income-restricted, and the site says so.
 const HOLIDAY_UNTIL = '2026-12-31';
 const HOLIDAY = {
   218: { beds: 3, baths: 2, sqft: 1555, rent: 3395 },
-  301: { beds: 1, baths: 1, sqft: 900, rent: 1895 },
   314: { beds: 2, baths: 2, sqft: 1450, rent: 2895 },
   320: { beds: 1, baths: 1, sqft: 765, rent: 1895 },
-  402: { beds: 2, baths: 2, den: true, sqft: 1640, rent: 3295 },
 };
 const holidayOn = () => rochesterToday() <= HOLIDAY_UNTIL;
 const baseNumber = (unit) => String(unit).replace(/\s*-\s*F$/i, '').trim();
