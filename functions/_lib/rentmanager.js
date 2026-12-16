@@ -494,8 +494,9 @@ const HIDDEN_UNITS = new Set(['321']);
 // Prices changed by the leasing team before Rent Manager has them: shown only
 // while Rent Manager still reports the old price, so the moment its market
 // rent changes, Rent Manager wins and the entry does nothing. Unit: [old, new].
-// 307: $2,495 to $2,695 (October 2026).
-const PRICE_UPDATES = { 307: [2495, 2695] };
+// (307's $2,495 to $2,695 of October 2026 is gone: by December the lease worksheet and
+// Rent Manager both had it at $2,495 again.)
+const PRICE_UPDATES = {};
 // Homes on a special: the special price, the same way, and a "Special" tag. They
 // end with the leasing special (half off the first month, the site's popup) on
 // SPECIALS_UNTIL, Rochester's date: from the next day Rent Manager's price shows
@@ -518,7 +519,7 @@ const FURNISHED_UNITS = new Set(['307']);
 // December 10; 301 and 402 by December 14). A home with `ami: true` is income-restricted, and the site says so.
 const HOLIDAY_UNTIL = '2026-12-31';
 const HOLIDAY = {
-  218: { beds: 3, baths: 2, sqft: 1555, rent: 3395 },
+  218: { beds: 3, baths: 2, sqft: 1555, rent: 3295 },
   314: { beds: 2, baths: 2, sqft: 1450, rent: 2895 },
   320: { beds: 1, baths: 1, sqft: 765, rent: 1895 },
 };
@@ -532,7 +533,9 @@ function holidayUnits(rm) {
     const n = rm.find((u) => baseNumber(u.unit) === num);
     if (n && n.status === 'taken') return null;
     return {
-      id: n ? n.id : null, unit: num, beds: h.beds, baths: h.baths, den: Boolean(h.den), sqft: h.sqft, rent: h.rent,
+      // Never above the home's own rent in Rent Manager: holiday pricing only ever lowers it.
+      id: n ? n.id : null, unit: num, beds: h.beds, baths: h.baths, den: Boolean(h.den), sqft: h.sqft,
+      rent: n && n.rent ? Math.min(h.rent, n.rent) : h.rent,
       // Rent Manager's date when it has one still ahead; otherwise available now.
       available: n && n.available && n.available !== 'now' ? n.available : 'now',
       apply: n && n.apply ? n.apply : null,
@@ -598,7 +601,7 @@ function overrideCheck(all, today) {
     // The holiday homes: what Rent Manager says of each, and whether it is listed.
     holiday: holidayOn() ? Object.entries(HOLIDAY).map(([num, h]) => {
       const n = byNumber(num);
-      return { unit: num, rmStatus: n ? n.status : null, rmRent: n ? n.rent : null, site: h.rent, listed: !(n && n.status === 'taken') };
+      return { unit: num, rmStatus: n ? n.status : null, rmRent: n ? n.rent : null, site: n && n.rent ? Math.min(h.rent, n.rent) : h.rent, listed: !(n && n.status === 'taken') };
     }) : [],
   };
 }

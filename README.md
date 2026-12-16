@@ -679,8 +679,9 @@ on the site; it all follows Rent Manager within half an hour, or at once with
   off (`web.keptOff`). A unit that must come off by hand goes in
   `HIDDEN_UNITS` in `functions/_lib/rentmanager.js` (now 321).
 - *A price ahead of Rent Manager:* `PRICE_UPDATES` in the same file shows a new
-  rent only while Rent Manager still reports the old one (307: $2,495 to $2,695;
-  212: $2,695 to $2,295, a special). `FURNISHED_UNITS` tags a furnished home whose
+  rent only while Rent Manager still reports the old one (none now: 307's of
+  October came out in December, when the worksheet had it back at $2,495; 212:
+  $2,695 to $2,295, a special, ended November 15). `FURNISHED_UNITS` tags a furnished home whose
   name lacks the "-F" (307).
   Once Rent Manager has the new price, take the entry out.
 - *A special:* `SPECIAL_UNITS` puts a filled **Special** tag beside the unit
@@ -688,7 +689,7 @@ on the site; it all follows Rent Manager within half an hour, or at once with
 - *Holiday pricing (through December 31, 2026):* while `HOLIDAY_UNTIL` has not
   passed (Rochester's date), every list on the site shows **only** the homes in
   `HOLIDAY` in `functions/_lib/rentmanager.js`, at the leasing team's rents,
-  layouts and sizes (218, 314, 320), each with a
+  layouts and sizes (218, 314, 320), never above the home's rent in Rent Manager, each with a
   filled **Holiday pricing** tag and the note "Holiday pricing, good through
   December 31 while available" above the list. A home with `ami: true` carries
   an **Income-restricted** tag and the note says household income limits apply.
