@@ -496,8 +496,9 @@ const HIDDEN_UNITS = new Set(['321']);
 // rent changes, Rent Manager wins and the entry does nothing. Unit: [old, new].
 // (307's $2,495 to $2,695 of October 2026 is gone: by December the lease worksheet and
 // Rent Manager both had it at $2,495 again.) 314: $3,095 to $2,795 (December 2026,
-// the leasing team's email), so it holds after holiday pricing ends.
-const PRICE_UPDATES = { 314: [3095, 2795] };
+// the leasing team's email), so it holds after holiday pricing ends. 218: $3,295 to
+// $3,995 (December 2026, the leasing team: "the largest 3 bedroom available").
+const PRICE_UPDATES = { 314: [3095, 2795], 218: [3295, 3995] };
 // Homes on a special: the special price, the same way, and a "Special" tag. They
 // end with the leasing special (half off the first month, the site's popup) on
 // SPECIALS_UNTIL, Rochester's date: from the next day Rent Manager's price shows
@@ -518,14 +519,19 @@ const FURNISHED_UNITS = new Set(['307']);
 // entered, Vacant-Rented, pre-leased, model or down). The layouts, sizes and
 // rents are the leasing team's own list, November 2026 (224 and 308 leased
 // December 10; 301 and 402 by December 14). A home with `ami: true` is income-restricted, and the site says so.
+// A home with `full: true` is listed at its new full rent, ahead of Rent Manager:
+// no holiday tag, and not held to Rent Manager's lower rent (218, December 23).
 const HOLIDAY_UNTIL = '2026-12-31';
 const HOLIDAY = {
-  218: { beds: 3, baths: 2, sqft: 1555, rent: 3295 },
+  218: { beds: 3, baths: 2, sqft: 1555, rent: 3995, full: true },
   314: { beds: 2, baths: 2, sqft: 1450, rent: 2795 },   // $2,895 until December 23
   320: { beds: 1, baths: 1, sqft: 765, rent: 1895 },
 };
 const holidayOn = () => rochesterToday() <= HOLIDAY_UNTIL;
 const baseNumber = (unit) => String(unit).replace(/\s*-\s*F$/i, '').trim();
+// Never above the home's own rent in Rent Manager: holiday pricing only ever lowers it.
+// A `full` home is the exception: its rent is a new one Rent Manager does not have yet.
+const holidayRent = (h, n) => (!h.full && n && n.rent ? Math.min(h.rent, n.rent) : h.rent);
 
 /** The holiday homes as the site lists them: the leasing team's layout and
  *  rent, Rent Manager's ID (for Apply) and date. Spoken-for homes drop off. */
@@ -534,13 +540,12 @@ function holidayUnits(rm) {
     const n = rm.find((u) => baseNumber(u.unit) === num);
     if (n && n.status === 'taken') return null;
     return {
-      // Never above the home's own rent in Rent Manager: holiday pricing only ever lowers it.
       id: n ? n.id : null, unit: num, beds: h.beds, baths: h.baths, den: Boolean(h.den), sqft: h.sqft,
-      rent: n && n.rent ? Math.min(h.rent, n.rent) : h.rent,
+      rent: holidayRent(h, n),
       // Rent Manager's date when it has one still ahead; otherwise available now.
       available: n && n.available && n.available !== 'now' ? n.available : 'now',
       apply: n && n.apply ? n.apply : null,
-      holiday: HOLIDAY_UNTIL, ami: Boolean(h.ami),
+      holiday: h.full ? null : HOLIDAY_UNTIL, ami: Boolean(h.ami),
     };
   }).filter(Boolean);
 }
@@ -602,7 +607,7 @@ function overrideCheck(all, today) {
     // The holiday homes: what Rent Manager says of each, and whether it is listed.
     holiday: holidayOn() ? Object.entries(HOLIDAY).map(([num, h]) => {
       const n = byNumber(num);
-      return { unit: num, rmStatus: n ? n.status : null, rmRent: n ? n.rent : null, site: n && n.rent ? Math.min(h.rent, n.rent) : h.rent, listed: !(n && n.status === 'taken') };
+      return { unit: num, rmStatus: n ? n.status : null, rmRent: n ? n.rent : null, site: holidayRent(h, n), listed: !(n && n.status === 'taken') };
     }) : [],
   };
 }
