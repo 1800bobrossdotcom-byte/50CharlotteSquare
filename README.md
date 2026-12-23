@@ -679,7 +679,8 @@ on the site; it all follows Rent Manager within half an hour, or at once with
   off (`web.keptOff`). A unit that must come off by hand goes in
   `HIDDEN_UNITS` in `functions/_lib/rentmanager.js` (now 321).
 - *A price ahead of Rent Manager:* `PRICE_UPDATES` in the same file shows a new
-  rent only while Rent Manager still reports the old one (none now: 307's of
+  rent only while Rent Manager still reports the old one (314: $3,095 to $2,795,
+  December 2026; 307's of
   October came out in December, when the worksheet had it back at $2,495; 212:
   $2,695 to $2,295, a special, ended November 15). `FURNISHED_UNITS` tags a furnished home whose
   name lacks the "-F" (307).

@@ -495,8 +495,9 @@ const HIDDEN_UNITS = new Set(['321']);
 // while Rent Manager still reports the old price, so the moment its market
 // rent changes, Rent Manager wins and the entry does nothing. Unit: [old, new].
 // (307's $2,495 to $2,695 of October 2026 is gone: by December the lease worksheet and
-// Rent Manager both had it at $2,495 again.)
-const PRICE_UPDATES = {};
+// Rent Manager both had it at $2,495 again.) 314: $3,095 to $2,795 (December 2026,
+// the leasing team's email), so it holds after holiday pricing ends.
+const PRICE_UPDATES = { 314: [3095, 2795] };
 // Homes on a special: the special price, the same way, and a "Special" tag. They
 // end with the leasing special (half off the first month, the site's popup) on
 // SPECIALS_UNTIL, Rochester's date: from the next day Rent Manager's price shows
@@ -520,7 +521,7 @@ const FURNISHED_UNITS = new Set(['307']);
 const HOLIDAY_UNTIL = '2026-12-31';
 const HOLIDAY = {
   218: { beds: 3, baths: 2, sqft: 1555, rent: 3295 },
-  314: { beds: 2, baths: 2, sqft: 1450, rent: 2895 },
+  314: { beds: 2, baths: 2, sqft: 1450, rent: 2795 },   // $2,895 until December 23
   320: { beds: 1, baths: 1, sqft: 765, rent: 1895 },
 };
 const holidayOn = () => rochesterToday() <= HOLIDAY_UNTIL;
